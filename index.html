@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Happy Birthday ❤️</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<audio id="bgMusic" autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button class="music-btn" onclick="toggleMusic()">🔊</button>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+  <div class="tree">
+    <div class="trunk"></div>
+    <div class="branch left"></div>
+    <div class="branch right"></div>
+    <div class="canopy">
+      <span>❤️</span><span>❤️</span><span>❤️</span>
+      <span>❤️</span><span>❤️</span><span>❤️</span>
+      <span>❤️</span><span>❤️</span><span>❤️</span>
+    </div>
+  </div>
+
+  <div class="fireworks-container">
+    <div class="firework"></div>
+    <div class="firework delay"></div>
+  </div>
+
+  <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+  <div class="candle-container">
+    <div class="candle">
+      <div class="flame" id="flame"></div>
+    </div>
+    <p class="hint">Blow the candle or tap the flame 🕯️</p>
+  </div>
+
+  <button id="nextBtn" onclick="nextPage()" style="display:none;">
+    Next ➜
+  </button>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+  <div class="cake-scene">
+
+    <div class="knife">
+      <div class="knife-blade"></div>
+      <div class="knife-handle"></div>
+    </div>
+
+    <div class="cake">
+      <div class="icing"></div>
+
+      <div class="cake-layer top">
+        <span class="sprinkle"></span>
+        <span class="sprinkle"></span>
+        <span class="sprinkle"></span>
+        <span class="sprinkle"></span>
+      </div>
+
+      <div class="cake-layer middle"></div>
+      <div class="cake-layer bottom"></div>
+
+      <div class="cut-line"></div>
+    </div>
+
+  </div>
+
+  <button onclick="cutCake()">Cut the Cake 🎂</button>
+  <br><br>
+  <button onclick="nextPage()">Next ➜</button>
+</div>
+
+<!-- PAGE 4 : MESSAGE + PHOTO -->
+<div class="page message-page" id="page4">
+  <div class="overlay"></div>
+
+  <div class="message-box">
+    <h1>Happy Birthday ❤️</h1>
+    <p id="wish"></p>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>

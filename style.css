@@ -1,0 +1,247 @@
+body {
+  margin: 0;
+  font-family: Georgia, serif;
+  background: linear-gradient(120deg, #ff9a9e, #fad0c4);
+  text-align: center;
+  overflow-x: hidden;
+}
+
+.page {
+  display: none;
+  height: 100vh;
+  padding-top: 60px;
+}
+
+.page.active {
+  display: block;
+}
+
+button {
+  padding: 12px 24px;
+  border-radius: 30px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+  margin-top: 20px;
+}
+
+.music-btn {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 10;
+}
+
+/* TREE */
+.tree {
+  position: relative;
+  width: 220px;
+  margin: auto;
+}
+
+.trunk {
+  width: 40px;
+  height: 140px;
+  background: linear-gradient(#6d4c41, #3e2723);
+  margin: auto;
+  border-radius: 10px;
+}
+
+.branch {
+  position: absolute;
+  width: 80px;
+  height: 18px;
+  background: #5d4037;
+  top: 70px;
+  border-radius: 10px;
+}
+
+.branch.left { left: -40px; transform: rotate(-30deg); }
+.branch.right { right: -40px; transform: rotate(30deg); }
+
+.canopy {
+  position: absolute;
+  top: -70px;
+  left: -30px;
+  width: 280px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.canopy span {
+  font-size: 28px;
+  margin: 4px;
+  animation: float 3s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-10px); }
+}
+
+/* FIREWORKS */
+.fireworks-container {
+  position: absolute;
+  right: 60px;
+  top: 120px;
+}
+
+.firework {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  animation: explode 2s infinite;
+}
+
+.firework::before {
+  content: "";
+  position: absolute;
+  box-shadow:
+    0 -30px #ff4d6d,
+    20px -20px #ffd166,
+    30px 0 #06d6a0,
+    20px 20px #4cc9f0,
+    0 30px #f72585,
+    -20px 20px #b5179e,
+    -30px 0 #ffd166,
+    -20px -20px #ff4d6d;
+}
+
+.firework.delay { animation-delay: 1s; }
+
+@keyframes explode {
+  from { transform: scale(0.2); opacity: 1; }
+  to { transform: scale(1.4); opacity: 0; }
+}
+
+/* CANDLE */
+.candle {
+  width: 20px;
+  height: 60px;
+  background: linear-gradient(#fff, #f8c);
+  margin: auto;
+  position: relative;
+  border-radius: 5px;
+}
+
+.flame {
+  width: 14px;
+  height: 24px;
+  background: radial-gradient(circle, #ffd166 20%, #ff4d6d 70%);
+  position: absolute;
+  top: -22px;
+  left: 3px;
+  border-radius: 50%;
+  animation: flicker 0.15s infinite alternate;
+  cursor: pointer;
+}
+
+@keyframes flicker {
+  from { transform: scaleY(1); }
+  to { transform: scaleY(1.1); }
+}
+
+.flame.out {
+  opacity: 0;
+  animation: none;
+}
+
+/* CAKE */
+.cake-scene {
+  position: relative;
+  width: 260px;
+  margin: 40px auto;
+}
+
+.knife {
+  position: absolute;
+  top: -160px;
+  left: 120px;
+  transition: top 1s ease;
+  z-index: 5;
+}
+
+.knife-blade {
+  width: 10px;
+  height: 140px;
+  background: linear-gradient(#e0e0e0, #b0b0b0);
+  border-radius: 4px;
+}
+
+.knife-handle {
+  width: 22px;
+  height: 30px;
+  background: #3e2723;
+  margin: auto;
+  border-radius: 4px;
+}
+
+.cake {
+  position: relative;
+  width: 260px;
+  height: 160px;
+  border-radius: 0 0 30px 30px;
+  overflow: hidden;
+}
+
+.icing {
+  position: absolute;
+  top: 0;
+  width: 100%;
+  height: 30px;
+  background: #fff;
+  border-radius: 0 0 20px 20px;
+}
+
+.cake-layer { height: 50px; }
+.cake-layer.top { background: #ffcad4; }
+.cake-layer.middle { background: #ff8fab; }
+.cake-layer.bottom { background: #ff4d6d; }
+
+.cut-line {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 4px;
+  height: 100%;
+  background: rgba(255,255,255,0.6);
+  transform: scaleY(0);
+  transition: transform 0.8s ease;
+}
+
+.cake.cut .cut-line {
+  transform: scaleY(1);
+}
+
+/* MESSAGE PAGE WITH PHOTO */
+.message-page {
+  background: url("her.jpg") center/cover no-repeat;
+  position: relative;
+  animation: fadeBg 2s ease forwards;
+}
+
+@keyframes fadeBg {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.55);
+}
+
+.message-box {
+  position: relative;
+  z-index: 2;
+  max-width: 700px;
+  margin: auto;
+  color: white;
+  padding: 40px;
+}
+
+.message-box h1 {
+  margin-bottom: 20px;
+}
